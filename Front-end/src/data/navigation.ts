@@ -1,6 +1,18 @@
 import { ROUTES } from './routes';
+import type { RouteDefinition } from './routes';
 
-const link = (route, label, options = {}) => ({
+export interface NavigationLink {
+  href: string;
+  label: string;
+  route: RouteDefinition;
+  nested?: boolean;
+}
+
+const link = (
+  route: RouteDefinition,
+  label: string,
+  options: Pick<NavigationLink, 'nested'> = {},
+): NavigationLink => ({
   href: route.path,
   label,
   route,
@@ -18,7 +30,7 @@ export const navigationLinks = [
   link(ROUTES.contact, 'Contact Us'),
 ];
 
-export function isNavLinkActive(navLink, pathname) {
+export function isNavLinkActive(navLink: NavigationLink, pathname: string): boolean {
   return (
     navLink.route.matches.includes(pathname) ||
     (Boolean(navLink.nested) && pathname.startsWith(`${navLink.route.path}/`))

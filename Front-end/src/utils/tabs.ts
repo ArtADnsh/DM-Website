@@ -2,7 +2,11 @@
  * Keyboard navigation for a tablist (arrow keys, Home, End).
  * Returns the index of the tab to move to, or null if the key is not handled.
  */
-export function getNextTabIndex(key, currentIndex, count) {
+export function getNextTabIndex(
+  key: string,
+  currentIndex: number,
+  count: number,
+): number | null {
   switch (key) {
     case "ArrowRight":
       return (currentIndex + 1) % count;

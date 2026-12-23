@@ -1,8 +1,16 @@
+export interface RouteDefinition {
+  path: string;
+  matches: string[];
+}
+
 /**
  * Every route of the site in one place. `path` is the canonical URL;
  * `matches` also lists legacy aliases that render the same page.
  */
-const route = (path, ...aliases) => ({ path, matches: [path, ...aliases] });
+const route = (path: string, ...aliases: string[]): RouteDefinition => ({
+  path,
+  matches: [path, ...aliases],
+});
 
 export const ROUTES = {
   home: route('/'),
@@ -16,4 +24,4 @@ export const ROUTES = {
 
 export const RECITATION_DETAIL_PATTERN = /^\/recitations\/(\d+)$/;
 
-export const recitationPath = (id) => `${ROUTES.recitations.path}/${id}`;
+export const recitationPath = (id: string | number) => `${ROUTES.recitations.path}/${id}`;
