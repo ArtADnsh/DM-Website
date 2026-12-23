@@ -1,6 +1,33 @@
 // Course staff information categorized into specialized teams for Discrete Mathematics
 
-export const teamCategories = [
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  image?: string;
+  focus?: string;
+  badge?: string;
+  telegram?: string;
+  email?: string;
+  gender?: 'male' | 'female';
+}
+
+export type TeamCategoryId =
+  | 'professor'
+  | 'hta'
+  | 'recitation-tas'
+  | 'homework-tas'
+  | 'project-tas'
+  | 'quiz-tas';
+
+export interface TeamCategory {
+  id: TeamCategoryId;
+  label: string;
+  description: string;
+  members: TeamMember[];
+}
+
+export const teamCategories: TeamCategory[] = [
   {
     id: 'professor',
     label: 'Professor',
@@ -273,20 +300,20 @@ export const teamCategories = [
 export const teamMembers = teamCategories.flatMap((cat) => cat.members);
 
 /** Looks a member up by id (e.g. 'ta-01'). */
-export function getTeamMember(id) {
+export function getTeamMember(id: string): TeamMember | undefined {
   return teamMembers.find((member) => member.id === id);
 }
 
 /** Members of one category (e.g. 'professor', 'hta'). */
-export function getTeamMembersByCategory(categoryId) {
+export function getTeamMembersByCategory(categoryId: string): TeamMember[] {
   return teamCategories.find((category) => category.id === categoryId)?.members ?? [];
 }
 
-const normalizeName = (name) =>
+const normalizeName = (name: unknown) =>
   String(name ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
 
 /** Case/whitespace-insensitive lookup by display name. */
-export function findTeamMemberByName(name) {
+export function findTeamMemberByName(name: unknown): TeamMember | undefined {
   const target = normalizeName(name);
   return teamMembers.find((member) => normalizeName(member.name) === target);
 }

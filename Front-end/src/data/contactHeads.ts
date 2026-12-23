@@ -1,7 +1,12 @@
 import { getTeamMember } from "./teamMembers";
+import type { TeamMember } from "./teamMembers";
+
+export interface ContactHead extends TeamMember {
+  scope: string;
+}
 
 // The Contact page reuses each head's profile (name, photo, email, Telegram,
-// badge) from teamMembers.js - the single source of truth - and only adds the
+// badge) from teamMembers.ts - the single source of truth - and only adds the
 // short "scope" line describing what to contact them about.
 const headScopes = [
   { id: "hta-01", scope: "Overall Course Logistics & Head TA Support" },
@@ -12,7 +17,7 @@ const headScopes = [
   { id: "ta-06", scope: "Weekly Quizzes & Exam Grading" },
 ];
 
-export const contactHeads = headScopes.flatMap(({ id, scope }) => {
+export const contactHeads: ContactHead[] = headScopes.flatMap(({ id, scope }) => {
   const member = getTeamMember(id);
   return member ? [{ ...member, scope }] : [];
 });
