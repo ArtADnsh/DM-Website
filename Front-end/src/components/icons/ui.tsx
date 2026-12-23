@@ -1,4 +1,6 @@
-const ICON_PROPS = {
+import type { CSSProperties, SVGProps } from "react";
+
+const ICON_PROPS: SVGProps<SVGSVGElement> = {
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
@@ -8,7 +10,7 @@ const ICON_PROPS = {
   "aria-hidden": true,
 };
 
-export function ExternalIcon(props) {
+export function ExternalIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -27,7 +29,7 @@ export function ExternalIcon(props) {
   );
 }
 
-export function TelegramIcon(props) {
+export function TelegramIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -45,7 +47,7 @@ export function TelegramIcon(props) {
   );
 }
 
-export function EmailIcon(props) {
+export function EmailIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -63,7 +65,7 @@ export function EmailIcon(props) {
   );
 }
 
-export function ChatIcon(props) {
+export function ChatIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -81,7 +83,7 @@ export function ChatIcon(props) {
   );
 }
 
-export function CodeIcon(props) {
+export function CodeIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -98,7 +100,7 @@ export function CodeIcon(props) {
   );
 }
 
-export function MapPinIcon(props) {
+export function MapPinIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -116,7 +118,7 @@ export function MapPinIcon(props) {
   );
 }
 
-export function DocumentIcon(props) {
+export function DocumentIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} {...props}>
       <path d="M7 3h7l5 5v13H7z" />
@@ -126,7 +128,7 @@ export function DocumentIcon(props) {
   );
 }
 
-export function VideoIcon(props) {
+export function VideoIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} {...props}>
       <rect x="3" y="5" width="18" height="14" rx="3" />
@@ -135,7 +137,7 @@ export function VideoIcon(props) {
   );
 }
 
-export function DownloadIcon(props) {
+export function DownloadIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} strokeWidth={2} {...props}>
       <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
@@ -143,7 +145,7 @@ export function DownloadIcon(props) {
   );
 }
 
-export function PlayIcon(props) {
+export function PlayIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} strokeWidth={2} {...props}>
       <path d="M8 5.5v13l10.5-6.5z" />
@@ -151,7 +153,7 @@ export function PlayIcon(props) {
   );
 }
 
-export function ClassIcon(props) {
+export function ClassIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} {...props}>
       <path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v12H7.5A2.5 2.5 0 0 1 5 16.5z" />
@@ -161,7 +163,7 @@ export function ClassIcon(props) {
   );
 }
 
-export function ArrowIcon(props) {
+export function ArrowIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} strokeWidth={2} {...props}>
       <path d="M5 12h14M14 7l5 5-5 5" />
@@ -169,7 +171,7 @@ export function ArrowIcon(props) {
   );
 }
 
-export function FolderIcon(props) {
+export function FolderIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -187,7 +189,7 @@ export function FolderIcon(props) {
   );
 }
 
-export function CheckIcon(props) {
+export function CheckIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -204,7 +206,7 @@ export function CheckIcon(props) {
   );
 }
 
-export function SendIcon(props) {
+export function SendIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -222,7 +224,7 @@ export function SendIcon(props) {
   );
 }
 
-export function MenuIcon(props) {
+export function MenuIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -238,7 +240,7 @@ export function MenuIcon(props) {
   );
 }
 
-export function CloseIcon(props) {
+export function CloseIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -255,7 +257,7 @@ export function CloseIcon(props) {
   );
 }
 
-export function SunIcon(props) {
+export function SunIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -272,7 +274,7 @@ export function SunIcon(props) {
   );
 }
 
-export function MoonIcon(props) {
+export function MoonIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -288,7 +290,7 @@ export function MoonIcon(props) {
   );
 }
 
-export function ImageIcon(props) {
+export function ImageIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -304,7 +306,7 @@ export function ImageIcon(props) {
   );
 }
 
-export function ChevronLeftIcon(props) {
+export function ChevronLeftIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -321,7 +323,7 @@ export function ChevronLeftIcon(props) {
   );
 }
 
-export function ChevronRightIcon(props) {
+export function ChevronRightIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -338,6 +340,15 @@ export function ChevronRightIcon(props) {
   );
 }
 
+interface BulletIconProps extends SVGProps<SVGSVGElement> {
+  isActive?: boolean;
+  ringRadius?: number | string;
+  circumference?: number | string;
+  strokeDashoffset?: number | string;
+  centerDotClassName?: string;
+  style?: CSSProperties & { "--ring-circumference"?: number | string };
+}
+
 export function BulletIcon({
   isActive,
   ringRadius,
@@ -345,7 +356,7 @@ export function BulletIcon({
   strokeDashoffset,
   centerDotClassName,
   ...props
-}) {
+}: BulletIconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
       {isActive ? (
@@ -383,7 +394,7 @@ export function BulletIcon({
   );
 }
 
-export function MegaphoneIcon(props) {
+export function MegaphoneIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} {...props}>
       <path d="m3 11 18-5v12L3 14v-3z" />
@@ -392,7 +403,7 @@ export function MegaphoneIcon(props) {
   );
 }
 
-export function CheckCircleIcon(props) {
+export function CheckCircleIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} {...props}>
       <circle cx="12" cy="12" r="9" />
@@ -401,7 +412,7 @@ export function CheckCircleIcon(props) {
   );
 }
 
-export function AnnouncementIcon(props) {
+export function AnnouncementIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 20 20"

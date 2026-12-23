@@ -1,4 +1,6 @@
-export function TelegramBrandIcon(props) {
+import type { ComponentType, SVGProps } from "react";
+
+export function TelegramBrandIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 256 256" stroke="none" aria-hidden="true" {...props}>
       <path
@@ -35,7 +37,7 @@ export function TelegramBrandIcon(props) {
   );
 }
 
-export function QueraIcon(props) {
+export function QueraIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 512 512" aria-hidden="true" {...props}>
       <path
@@ -67,7 +69,7 @@ export function QueraIcon(props) {
   );
 }
 
-export function BaleIcon(props) {
+export function BaleIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 601 601"
@@ -193,7 +195,7 @@ export function BaleIcon(props) {
   );
 }
 
-export function ChatBrandIcon(props) {
+export function ChatBrandIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -219,14 +221,14 @@ export function ChatBrandIcon(props) {
   );
 }
 
-const PLATFORM_ICONS = {
+const PLATFORM_ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>> | undefined> = {
   telegram: TelegramBrandIcon,
   quera: QueraIcon,
   bale: BaleIcon,
 };
 
 /** The same brand artwork is used by Footer and Contact quick links. */
-export function PlatformIcon({ type, ...props }) {
+export function PlatformIcon({ type, ...props }: SVGProps<SVGSVGElement> & { type: string }) {
   const Icon = PLATFORM_ICONS[type] ?? ChatBrandIcon;
   return <Icon {...props} />;
 }
