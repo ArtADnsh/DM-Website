@@ -1,11 +1,12 @@
 import { useEffect } from "react";
+import type { RefObject } from "react";
 
 /** Cache geometry on resize; scroll frames only read scrollLeft and move the thumb. */
 export function useScrollIndicator(
-  scrollRef,
-  trackRef,
-  thumbRef,
-  contentKey,
+  scrollRef: RefObject<HTMLElement | null>,
+  trackRef: RefObject<HTMLElement | null>,
+  thumbRef: RefObject<HTMLElement | null>,
+  contentKey: string,
   mediaQuery = "(max-width: 640px)",
 ) {
   useEffect(() => {
@@ -16,11 +17,11 @@ export function useScrollIndicator(
     if (!scroller || !track || !thumb) return undefined;
 
     const media = window.matchMedia(mediaQuery);
-    let frame = null;
+    let frame: number | null = null;
     let needsMeasure = true;
     let maxScroll = 0;
     let maxTravel = 0;
-    let lastOffset = null;
+    let lastOffset: number | null = null;
 
     const updatePosition = () => {
       if (track.hidden) return;
@@ -89,7 +90,7 @@ export function useScrollIndicator(
       media.addListener(scheduleMeasure);
     }
 
-    let observer;
+    let observer: ResizeObserver | undefined;
     if ("ResizeObserver" in window) {
       observer = new ResizeObserver(scheduleMeasure);
       observer.observe(scroller);

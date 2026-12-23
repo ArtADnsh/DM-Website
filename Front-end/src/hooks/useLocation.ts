@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { getScrollBehavior } from "../utils/motion";
 
-function normalizePath(pathname) {
+interface BrowserLocation {
+  pathname: string;
+  hash: string;
+}
+
+function normalizePath(pathname: string) {
   return pathname.replace(/\/+$/, "") || "/";
 }
 
-function getLocation() {
+function getLocation(): BrowserLocation {
   return {
     pathname: normalizePath(window.location.pathname),
     hash: window.location.hash,
@@ -26,10 +31,10 @@ export function useLocation() {
   }, []);
 
   useEffect(() => {
-    const handleInternalNavigation = (event) => {
+    const handleInternalNavigation = (event: MouseEvent) => {
       const link =
         event.target instanceof Element
-          ? event.target.closest("a[data-internal-link]")
+          ? event.target.closest<HTMLAnchorElement>("a[data-internal-link]")
           : null;
 
       if (
