@@ -1,10 +1,18 @@
 import { useRef } from "react";
+import type { RefObject } from "react";
 import { useScrollIndicator } from "../../hooks/useScrollIndicator";
 
+interface ScrollIndicatorProps {
+  scrollRef: RefObject<HTMLElement | null>;
+  contentKey: string;
+  trackClassName: string;
+  thumbClassName: string;
+}
+
 /** Decorative indicator; scrolling updates its DOM without rendering the page. */
-function ScrollIndicator({ scrollRef, contentKey, trackClassName, thumbClassName }) {
-  const trackRef = useRef(null);
-  const thumbRef = useRef(null);
+function ScrollIndicator({ scrollRef, contentKey, trackClassName, thumbClassName }: ScrollIndicatorProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const thumbRef = useRef<HTMLDivElement>(null);
 
   useScrollIndicator(scrollRef, trackRef, thumbRef, contentKey);
 
