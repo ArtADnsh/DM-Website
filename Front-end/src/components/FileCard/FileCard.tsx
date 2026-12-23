@@ -6,9 +6,44 @@ import {
   ClassIcon,
   ArrowIcon,
 } from "../icons";
+import type { ComponentType, SVGProps } from "react";
 import styles from "./FileCard.module.css";
 
-const VARIANTS = {
+export type ResourceVariant = "document" | "video" | "recitation";
+export type ResourceHeadingLevel = 2 | 3;
+
+export interface ResourceItem {
+  id: string | number;
+  number?: string | number | null;
+  title?: string | null;
+  description?: string | null;
+  url?: string | null;
+  type?: string | null;
+  size?: string | null;
+  duration?: string | null;
+  instructor?: string | null;
+  date?: string | null;
+}
+
+interface FileCardProps {
+  file: ResourceItem;
+  variant?: ResourceVariant;
+  headingLevel?: ResourceHeadingLevel;
+}
+
+interface VariantConfig {
+  className: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+  ActionIcon: ComponentType<SVGProps<SVGSVGElement>>;
+  actionLabel: string;
+  unavailableLabel: string;
+  unavailableTitle: string;
+  isExternal: boolean;
+  isInternal?: boolean;
+  getMeta: (file: ResourceItem) => (string | null | undefined)[];
+}
+
+const VARIANTS: Record<ResourceVariant, VariantConfig> = {
   document: {
     className: styles.document,
     Icon: DocumentIcon,
@@ -46,15 +81,13 @@ const VARIANTS = {
 /**
  * A resource row: icon tile, title/description/meta and a call-to-action.
  *
- * @param {'document' | 'video' | 'recitation'} variant - controls icon, accent colour, meta and action.
- * @param {object} file - resource data (see src/data/*).
- * @param {2 | 3} headingLevel - heading level of the title; use 2 when the list sits directly under the page's h1.
+ * Use heading level 2 when the list sits directly under the page's h1.
  */
-function FileCard({ file, variant = "document", headingLevel = 3 }) {
+function FileCard({ file, variant = "document", headingLevel = 3 }: FileCardProps) {
   const config = VARIANTS[variant] ?? VARIANTS.document;
   const { Icon, ActionIcon } = config;
   const { number, title, description, url } = file;
-  const Heading = `h${headingLevel}`;
+  const Heading: `h${ResourceHeadingLevel}` = `h${headingLevel}`;
 
   const isAvailable = Boolean(url) && url !== "#";
   const meta = config.getMeta(file).filter(Boolean).join(" · ");
@@ -81,7 +114,7 @@ function FileCard({ file, variant = "document", headingLevel = 3 }) {
       {isAvailable ? (
         <a
           className={styles.action}
-          href={url}
+          href={url!}
           aria-label={`${config.actionLabel} ${title}`}
           {...linkProps}
         >

@@ -1,6 +1,19 @@
 import FileCard from '../FileCard/FileCard';
+import type { ResourceItem, ResourceVariant } from '../FileCard/FileCard';
 import CountBadge from '../CountBadge/CountBadge';
 import styles from './ResourceList.module.css';
+
+interface ResourceListProps {
+  title: string;
+  description?: string;
+  items?: readonly ResourceItem[];
+  variant?: ResourceVariant;
+  unit?: string;
+  pluralUnit?: string;
+  loading?: boolean;
+  loadFailed?: boolean;
+  emptyMessage?: string;
+}
 
 /**
  * Shared layout for resource pages (course materials, tutorial sessions…).
@@ -16,7 +29,7 @@ function ResourceList({
   loading = false,
   loadFailed = false,
   emptyMessage = 'Nothing has been published yet.',
-}) {
+}: ResourceListProps) {
   const count = items.length;
   const countLabel = count === 1 ? unit : pluralUnit;
   const countReady = !loading && !loadFailed;
