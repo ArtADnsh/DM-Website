@@ -1,4 +1,16 @@
 import { useEffect, useState } from "react";
+import type { DependencyList } from "react";
+
+interface ApiState<T> {
+  data: T | null;
+  loading: boolean;
+  failed: boolean;
+}
+
+interface ApiOptions<T> {
+  isValid?: (data: T | null) => boolean;
+  deps?: DependencyList;
+}
 
 const INITIAL_STATE = { data: null, loading: true, failed: false };
 
@@ -6,14 +18,13 @@ const INITIAL_STATE = { data: null, loading: true, failed: false };
  * Loads data from one of the functions in src/api and tracks its state.
  * Requests are aborted on unmount, so no state is set after navigating away.
  *
- * @param {(options: { signal: AbortSignal }) => Promise<unknown>} load
- * @param {object} [options]
- * @param {(data: unknown) => boolean} [options.isValid] - responses failing this count as a failed load (default: arrays only).
- * @param {unknown[]} [options.deps] - reload when these change.
- * @returns {{ data: unknown, loading: boolean, failed: boolean }}
+ * By default, only arrays count as valid. Changes to deps trigger a reload.
  */
-export function useApiData(load, { isValid = Array.isArray, deps = [] } = {}) {
-  const [state, setState] = useState(INITIAL_STATE);
+export function useApiData<T>(
+  load: (options: { signal: AbortSignal }) => Promise<T | null>,
+  { isValid = Array.isArray, deps = [] }: ApiOptions<T> = {},
+): ApiState<T> {
+  const [state, setState] = useState<ApiState<T>>(INITIAL_STATE);
 
   useEffect(() => {
     const controller = new AbortController();
