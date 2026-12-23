@@ -1,15 +1,18 @@
 import { EmailIcon, SendIcon } from "../icons";
 import Avatar from "../Avatar/Avatar";
 import { getTelegramUrl } from "../../utils/people";
+import type { TeamMember } from "../../data/teamMembers";
 import styles from "./TeamMemberCard.module.css";
 
-const ROLE_VARIANTS = {
+type TeamMemberCardProps = Pick<TeamMember, "name" | "role" | "badge" | "focus" | "image" | "email" | "telegram">;
+
+const ROLE_VARIANTS: Record<string, string | undefined> = {
   TA: styles.ta,
   HTA: styles.hta,
   Professor: styles.professor,
 };
 
-function TeamMemberCard({ name, role, badge, focus, image, email, telegram }) {
+function TeamMemberCard({ name, role, badge, focus, image, email, telegram }: TeamMemberCardProps) {
   const isHead = (badge || role)?.toLowerCase().includes("head");
   const roleVariant = isHead ? styles.head : ROLE_VARIANTS[role] || "";
   const telegramUrl = getTelegramUrl(telegram);

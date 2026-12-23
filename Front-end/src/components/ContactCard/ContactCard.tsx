@@ -1,10 +1,15 @@
 import { TelegramIcon, EmailIcon } from "../icons";
 import Avatar from "../Avatar/Avatar";
 import { getTelegramUrl } from "../../utils/people";
+import type { ContactHead } from "../../data/contactHeads";
 import styles from "./ContactCard.module.css";
 
+interface ContactCardProps {
+  member: ContactHead;
+}
+
 /** Personal contact details keep the outline icons, separate from platform branding. */
-function ContactCard({ member }) {
+function ContactCard({ member }: ContactCardProps) {
   const telegramUrl = getTelegramUrl(member.telegram);
   return (
     <article className={styles.contactCard}>

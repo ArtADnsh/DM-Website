@@ -1,8 +1,31 @@
 import TeamMemberCard from '../TeamMemberCard/TeamMemberCard';
 import CountBadge from '../CountBadge/CountBadge';
+import type { TeamCategory, TeamMember } from '../../data/teamMembers';
 import styles from './TeamMembers.module.css';
 
-const DEFAULT_ROLE_CONFIG = {
+type RoleConfig = Record<string, { label?: string; description?: string } | undefined>;
+
+interface RoleGroup {
+  id?: never;
+  role: string;
+  label: string;
+  description?: string;
+  members: TeamMember[];
+}
+
+type TeamGroup = (TeamCategory & { role?: never }) | RoleGroup;
+
+interface TeamMembersProps {
+  categories?: TeamCategory[];
+  members?: TeamMember[];
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  roleOrder?: readonly string[];
+  roleConfig?: RoleConfig;
+}
+
+const DEFAULT_ROLE_CONFIG: RoleConfig = {
   Professor: {
     label: 'Professor',
     description: 'Course instructor and academic lead.',
@@ -19,14 +42,14 @@ const DEFAULT_ROLE_CONFIG = {
 
 const DEFAULT_ROLE_ORDER = ['Professor', 'HTA', 'TA'];
 
-const GRID_VARIANTS = {
+const GRID_VARIANTS: Record<string, string | undefined> = {
   professor: styles.professorGrid,
   hta: styles.htaGrid,
   ta: styles.taGrid,
 };
 
-function groupMembersByRole(members, roleOrder, roleConfig) {
-  const groupedMembers = members.reduce((groups, member) => {
+function groupMembersByRole(members: TeamMember[], roleOrder: readonly string[], roleConfig: RoleConfig): RoleGroup[] {
+  const groupedMembers = members.reduce<Record<string, TeamMember[]>>((groups, member) => {
     const role = member.role || 'Other';
 
     if (!groups[role]) {
@@ -58,8 +81,8 @@ function TeamMembers({
   description = 'Meet the people supporting you throughout the course.',
   roleOrder = DEFAULT_ROLE_ORDER,
   roleConfig = DEFAULT_ROLE_CONFIG,
-}) {
-  const groups = categories.length > 0
+}: TeamMembersProps) {
+  const groups: TeamGroup[] = categories.length > 0
     ? categories
     : groupMembersByRole(members, roleOrder, roleConfig);
 
