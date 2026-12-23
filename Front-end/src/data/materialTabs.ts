@@ -1,4 +1,17 @@
-export const materialTabs = [
+export type MaterialTabId =
+  | "lecture-notes"
+  | "assignments"
+  | "quizzes"
+  | "sample-exams";
+
+interface MaterialTab {
+  id: MaterialTabId;
+  label: string;
+  shortLabel: string;
+  emptyMessage: string;
+}
+
+export const materialTabs: MaterialTab[] = [
   {
     id: "lecture-notes",
     label: "Lecture Notes",

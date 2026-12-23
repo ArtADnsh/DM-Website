@@ -1,5 +1,12 @@
 import { siteInfo } from './site';
 
+export interface GalleryPhoto {
+  id: number;
+  src: string;
+  alt: string;
+  label: string;
+}
+
 export const homeContent = {
   gallery: [
     {
@@ -20,7 +27,7 @@ export const homeContent = {
       alt: 'Computer Science Lab Session',
       label: 'Computer Science Lab',
     },
-  ],
+  ] satisfies GalleryPhoto[],
 
   course: {
     eyebrow: `${siteInfo.courseName} · ${siteInfo.term}`,

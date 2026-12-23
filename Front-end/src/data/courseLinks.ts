@@ -1,4 +1,12 @@
-export const courseLinks = [
+export interface CourseLink {
+  id: string;
+  title: string;
+  subtitle: string;
+  url: string;
+  type: 'telegram' | 'chat' | 'bale' | 'quera';
+}
+
+export const courseLinks: CourseLink[] = [
   {
     id: 'telegram-channel',
     title: 'Telegram Channel',
