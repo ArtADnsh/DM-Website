@@ -1,11 +1,38 @@
-function normalizeText(value) {
+import type { MaterialTabId } from "../data/materialTabs";
+
+interface MaterialInput {
+  id?: string | number | null;
+  number?: string | number | null;
+  category?: string | null;
+  category_display?: string | null;
+  categoryDisplay?: string | null;
+  title?: string | null;
+  description?: string | null;
+  url?: string | null;
+  file_url?: string | null;
+  file?: string | null;
+  type?: string | null;
+  file_type?: string | null;
+  size?: string | null;
+  file_size?: string | null;
+}
+
+export interface NormalizedMaterial extends MaterialInput {
+  id: string | number;
+  number: string | number;
+  url: string;
+  type: string;
+  size: string;
+}
+
+function normalizeText(value: unknown) {
   return String(value ?? "")
     .trim()
     .toLowerCase()
     .replace(/[_-]+/g, " ");
 }
 
-export function getMaterialCategory(material) {
+export function getMaterialCategory(material: MaterialInput): MaterialTabId {
   const cat = material.category ? String(material.category).toLowerCase() : "";
 
   if (cat === "assignment" || cat === "assignments" || cat === "homework") {
@@ -63,7 +90,7 @@ export function getMaterialCategory(material) {
   return "lecture-notes";
 }
 
-export function normalizeMaterial(material, index) {
+export function normalizeMaterial(material: MaterialInput, index: number): NormalizedMaterial {
   return {
     ...material,
     id: material.id ?? `${getMaterialCategory(material)}-${index}`,
