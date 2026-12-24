@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties, FocusEvent } from "react";
+import type { GalleryPhoto } from "../../data/homeContent";
 import {
   ImageIcon,
   ChevronLeftIcon,
@@ -9,7 +11,23 @@ import styles from "./ClassroomGallery.module.css";
 
 const SLIDE_DURATION = 4000;
 
-function PhotoPlaceholder({ label }) {
+type GalleryEntry = Omit<GalleryPhoto, "src"> & { src?: string | null };
+
+interface ClassroomGalleryProps {
+  gallery?: readonly GalleryEntry[];
+}
+
+interface SlideState {
+  currentSlide: number;
+  cycle: number;
+}
+
+type GalleryStyle = CSSProperties & {
+  "--slide-duration"?: string;
+  "--ring-circumference"?: number;
+};
+
+function PhotoPlaceholder({ label }: Pick<GalleryPhoto, "label">) {
   return (
     <div className={styles.photoPlaceholder} aria-hidden="true">
       <ImageIcon />
@@ -18,13 +36,13 @@ function PhotoPlaceholder({ label }) {
   );
 }
 
-function ClassroomGallery({ gallery = [] }) {
-  const containerRef = useRef(null);
+function ClassroomGallery({ gallery = [] }: ClassroomGalleryProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const hasGallery = gallery.length > 0;
   const [isInView, setIsInView] = useState(
     () => !("IntersectionObserver" in window),
   );
-  const [{ currentSlide, cycle }, setSlide] = useState({
+  const [{ currentSlide, cycle }, setSlide] = useState<SlideState>({
     currentSlide: 0,
     cycle: 0,
   });
@@ -99,7 +117,7 @@ function ClassroomGallery({ gallery = [] }) {
     }));
   };
 
-  const handleDotClick = (currentSlide) => {
+  const handleDotClick = (currentSlide: number) => {
     setSlide((previous) => ({
       currentSlide,
       cycle: previous.cycle + 1,
@@ -117,7 +135,7 @@ function ClassroomGallery({ gallery = [] }) {
       ref={containerRef}
       className={styles.slideshowContainer}
       data-paused={isPaused}
-      style={{ "--slide-duration": `${SLIDE_DURATION}ms` }}
+      style={{ "--slide-duration": `${SLIDE_DURATION}ms` } as GalleryStyle}
       role="group"
       aria-roledescription="carousel"
       aria-label="Classroom photos"
@@ -125,10 +143,10 @@ function ClassroomGallery({ gallery = [] }) {
       onPointerEnter={(event) => setIsHovered(event.pointerType === "mouse")}
       onPointerLeave={() => setIsHovered(false)}
       // Clicking an arrow leaves focus on it; only keyboard focus should pause.
-      onFocusCapture={(event) => {
+      onFocusCapture={(event: FocusEvent<HTMLDivElement>) => {
         if (event.target.matches(":focus-visible")) setIsFocused(true);
       }}
-      onBlurCapture={(event) => {
+      onBlurCapture={(event: FocusEvent<HTMLDivElement>) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
           setIsFocused(false);
         }
@@ -191,7 +209,7 @@ function ClassroomGallery({ gallery = [] }) {
                   <BulletIcon
                     key={isActive ? cycle : "inactive"}
                     className={styles.bulletSvg}
-                    style={{ "--ring-circumference": circumference }}
+                    style={{ "--ring-circumference": circumference } satisfies GalleryStyle}
                     onAnimationEnd={isActive ? handleProgressEnd : undefined}
                     isActive={isActive}
                     ringRadius={ringRadius}
