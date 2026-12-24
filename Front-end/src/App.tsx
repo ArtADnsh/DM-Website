@@ -1,6 +1,8 @@
+import type { ComponentType, ReactElement } from "react";
 import { useLocation } from "./hooks/useLocation";
 import { useDocumentTitle } from "./hooks/useDocumentTitle";
 import { ROUTES, RECITATION_DETAIL_PATTERN } from "./data/routes";
+import type { RouteDefinition } from "./data/routes";
 
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
@@ -16,7 +18,13 @@ import NotFound from "./pages/NotFound/NotFound";
 
 import "./App.css";
 
-const PAGES = [
+interface StaticPage {
+  route: RouteDefinition;
+  title: string;
+  Page: ComponentType;
+}
+
+const PAGES: StaticPage[] = [
   { route: ROUTES.home, title: "Home", Page: Home },
   { route: ROUTES.team, title: "Teaching Team", Page: TAs },
   { route: ROUTES.recitations, title: "Recitation Classes", Page: RecitationClasses },
@@ -26,7 +34,7 @@ const PAGES = [
   { route: ROUTES.mentors, title: "Mentor Assignments", Page: Mentor },
 ];
 
-function resolvePage(pathname) {
+function resolvePage(pathname: string): { title: string | null; page: ReactElement } {
   const recitationMatch = pathname.match(RECITATION_DETAIL_PATTERN);
 
   if (recitationMatch) {
