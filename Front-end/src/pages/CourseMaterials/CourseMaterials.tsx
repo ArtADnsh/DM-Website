@@ -1,7 +1,10 @@
 import { getMaterialCategory, normalizeMaterial } from "../../utils/materials";
+import type { NormalizedMaterial } from "../../utils/materials";
 import { materialTabs } from "../../data/materialTabs";
+import type { MaterialTabId } from "../../data/materialTabs";
 import ScrollIndicator from "../../components/ScrollIndicator/ScrollIndicator";
 import { useMemo, useRef, useState } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 
 import FileCard from "../../components/FileCard/FileCard";
 import CountBadge from "../../components/CountBadge/CountBadge";
@@ -12,19 +15,19 @@ import { fetchCourseFiles } from "../../api";
 import styles from "./CourseMaterials.module.css";
 
 function CourseMaterials() {
-  const [activeTab, setActiveTab] = useState("lecture-notes");
+  const [activeTab, setActiveTab] = useState<MaterialTabId>("lecture-notes");
 
   const { data, loading, failed: loadFailed } = useApiData(fetchCourseFiles);
 
-  const tabsRef = useRef(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
 
-  const normalizedMaterials = useMemo(
+  const normalizedMaterials = useMemo<NormalizedMaterial[]>(
     () => (data ?? []).map(normalizeMaterial),
     [data],
   );
 
   const groupedMaterials = useMemo(() => {
-    const groups = {
+    const groups: Record<MaterialTabId, NormalizedMaterial[]> = {
       "lecture-notes": [],
       assignments: [],
       quizzes: [],
@@ -55,7 +58,7 @@ function CourseMaterials() {
 
   const activeTabConfig = materialTabs.find((tab) => tab.id === activeTab);
 
-  const handleTabClick = (event, tabId) => {
+  const handleTabClick = (event: MouseEvent<HTMLButtonElement>, tabId: MaterialTabId) => {
     setActiveTab(tabId);
 
     const tabs = tabsRef.current;
@@ -74,11 +77,11 @@ function CourseMaterials() {
     });
   };
 
-  const handleTabKeyDown = (event, index) => {
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const nextIndex = getNextTabIndex(event.key, index, materialTabs.length);
     if (nextIndex === null) return;
     event.preventDefault();
-    const tab = tabsRef.current?.querySelectorAll('[role="tab"]')[nextIndex];
+    const tab = tabsRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex];
     tab?.focus();
     tab?.click();
   };
