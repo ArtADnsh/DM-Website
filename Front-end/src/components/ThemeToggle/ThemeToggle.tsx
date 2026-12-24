@@ -4,8 +4,10 @@ import styles from "./ThemeToggle.module.css";
 
 const THEME_STORAGE_KEY = "dm-theme";
 
-function getInitialTheme() {
-  let savedTheme;
+type Theme = "light" | "dark";
+
+function getInitialTheme(): Theme {
+  let savedTheme: string | null | undefined;
   try { savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY); } catch { /* Storage may be blocked. */ }
 
   if (savedTheme === "dark" || savedTheme === "light") {

@@ -9,9 +9,9 @@ import logoDark from "../../assets/logo_dark.webp";
 import styles from "./Header.module.css";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
 
-function Header({ pathname }) {
-  const menuButtonRef = useRef(null);
-  const menuRef = useRef(null);
+function Header({ pathname }: { pathname: string }) {
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 40);
 
@@ -25,7 +25,7 @@ function Header({ pathname }) {
 
   useEffect(() => {
     let ticking = false;
-    let animationFrame;
+    let animationFrame = 0;
     let compact = window.scrollY > 40;
 
     const evaluateScroll = () => {
@@ -65,13 +65,13 @@ function Header({ pathname }) {
     if (!isMenuOpen) return undefined;
     menu?.querySelector('a')?.focus();
 
-    const handleKeyDown = (event) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
         setIsMenuOpen(false);
       }
       if (event.key === "Tab") {
-        const controls = menu?.querySelectorAll('button, a[href]');
+        const controls = menu?.querySelectorAll<HTMLButtonElement | HTMLAnchorElement>('button, a[href]');
         if (!controls?.length) return;
         const first = controls[0];
         const last = controls[controls.length - 1];

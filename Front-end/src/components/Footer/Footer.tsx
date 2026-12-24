@@ -3,11 +3,14 @@ import { Fragment } from "react";
 import { courseLinks } from "../../data/courseLinks";
 import { footerLinks } from "../../data/navigation";
 import { headTAs, siteInfo, websiteCreators } from "../../data/site";
+import type { TeamMember } from "../../data/teamMembers";
 import { getTelegramUrl } from "../../utils/people";
 import styles from "./Footer.module.css";
 
-/** Name + Telegram link for each person; data comes from teamMembers.js. */
-function PeopleList({ people }) {
+type FooterPerson = Pick<TeamMember, "id" | "name" | "telegram">;
+
+/** Name + Telegram link for each person; data comes from the team member records. */
+function PeopleList({ people }: { people: readonly FooterPerson[] }) {
   return (
     <ul className={styles.contactList}>
       {people.map((person) => (
@@ -15,7 +18,7 @@ function PeopleList({ people }) {
           <span>{person.name}</span>
           {getTelegramUrl(person.telegram) ? (
             <a
-              href={getTelegramUrl(person.telegram)}
+              href={getTelegramUrl(person.telegram)!}
               target="_blank"
               rel="noreferrer"
             >
