@@ -1,10 +1,11 @@
 import ResourceList from '../../components/ResourceList/ResourceList';
 import { fetchRecitations } from '../../api';
+import type { RecitationClass } from '../../api/types';
 import { useApiData } from '../../hooks/useApiData';
 import { recitationPath } from '../../data/routes';
 
 function RecitationClasses() {
-  const { data, loading, failed } = useApiData(fetchRecitations);
+  const { data, loading, failed } = useApiData<(RecitationClass & { date?: string })[]>(fetchRecitations);
 
   const items = (data ?? []).map((item) => ({
     ...item,

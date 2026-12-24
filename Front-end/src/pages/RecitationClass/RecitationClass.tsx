@@ -1,9 +1,11 @@
 import { FolderIcon, VideoIcon, TelegramIcon } from "../../components/icons";
 import { useState } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 import FileCard from "../../components/FileCard/FileCard";
 import CountBadge from "../../components/CountBadge/CountBadge";
 import { fetchRecitations } from "../../api";
+import type { RecitationClass as RecitationSession } from "../../api/types";
 import { useApiData } from "../../hooks/useApiData";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { findTeamMemberByName } from "../../data/teamMembers";
@@ -12,7 +14,9 @@ import { getTelegramUrl } from "../../utils/people";
 import { getNextTabIndex } from "../../utils/tabs";
 import styles from "./RecitationClass.module.css";
 
-const TABS = [
+type TabId = "files" | "videos";
+
+const TABS: readonly { id: TabId; label: string; emptyMessage: string }[] = [
   {
     id: "files",
     label: "Class Files",
@@ -25,7 +29,7 @@ const TABS = [
   },
 ];
 
-function BackLink({ children }) {
+function BackLink({ children }: { children: ReactNode }) {
   return (
     <a className={styles.backLink} href={ROUTES.recitations.path} data-internal-link>
       <span aria-hidden="true">←</span>
@@ -34,10 +38,10 @@ function BackLink({ children }) {
   );
 }
 
-function RecitationClass({ id }) {
-  const [activeTab, setActiveTab] = useState("files");
+function RecitationClass({ id }: { id: string }) {
+  const [activeTab, setActiveTab] = useState<TabId>("files");
 
-  const { data, loading, failed: loadFailed } = useApiData(fetchRecitations, {
+  const { data, loading, failed: loadFailed } = useApiData<(RecitationSession & { date?: string })[]>(fetchRecitations, {
     deps: [id],
   });
   const recitation = Array.isArray(data)
@@ -56,14 +60,14 @@ function RecitationClass({ id }) {
           : "Class Not Found",
   );
 
-  const handleTabKeyDown = (event, index) => {
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const nextIndex = getNextTabIndex(event.key, index, TABS.length);
     if (nextIndex === null) return;
 
     event.preventDefault();
     setActiveTab(TABS[nextIndex].id);
     const tabs = event.currentTarget.closest('[role="tablist"]');
-    tabs?.querySelectorAll('[role="tab"]')[nextIndex]?.focus();
+    tabs?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]?.focus();
   };
 
   if (loading) {
