@@ -4,6 +4,7 @@ import {
   DownloadIcon,
   MegaphoneIcon,
 } from "../../components/icons";
+import type { CSSProperties } from "react";
 
 import ClassroomGallery from "../../components/ClassroomGallery/ClassroomGallery";
 import { homeContent } from "../../data/homeContent";
@@ -13,7 +14,12 @@ import { useApiData } from "../../hooks/useApiData";
 import { ROUTES } from "../../data/routes";
 import styles from "./Home.module.css";
 
-const isAnnouncement = (value) =>
+type SyllabusStyle = CSSProperties & {
+  "--module-color-light": string;
+  "--module-color-dark": string;
+};
+
+const isAnnouncement = (value: unknown): boolean =>
   value === null || (typeof value === "object" && !Array.isArray(value));
 
 function Home() {
@@ -32,7 +38,7 @@ function Home() {
     : null;
   const latestFiles = isLoading ? [] : (filesState.data ?? []).slice(0, 2);
 
-  const courseFacts = [
+  const courseFacts: { label: string; value: string }[] = [
     { label: "Instructor", value: course.professor },
     { label: "University", value: course.university },
     { label: "Department", value: course.department },
@@ -237,7 +243,7 @@ function Home() {
               style={{
                 "--module-color-light": module.color,
                 "--module-color-dark": module.darkColor,
-              }}
+              } as SyllabusStyle}
             >
               <div className={styles.cardHeader}>
                 <span className={styles.moduleBadge}>
